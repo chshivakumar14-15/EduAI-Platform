@@ -1,12 +1,14 @@
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
-const path = require('path');
+
 require('dotenv').config();
+
 const connectDB = require('./config/db');
 
 // Route imports
@@ -22,26 +24,45 @@ connectDB();
 
 // Rate Limiting
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000,
   max: 100,
-  message: { success: false, message: 'Too many requests, please try again later.' }
+  message: {
+    success: false,
+    message: 'Too many requests, please try again later.'
+  }
 });
 
 // Middleware
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(morgan('dev'));
 app.use(limiter);
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  origin: process.env.FRONTEND_URL || '*',
+  credentials: true
 }));
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static frontend files
-app.use(express.static(path.join(__dirname, '../frontend')));
+// Root Route
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'EduAI Backend Running Successfully',
+    environment: process.env.NODE_ENV
+  });
+});
+
+// Health Check
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'EduAI Platform API is running',
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV
+  });
+});
 
 // API Routes
 app.use('/api/auth', authRoutes);
@@ -49,40 +70,35 @@ app.use('/api/courses', courseRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/enroll', enrollRoutes);
 
-// Health Check
-app.get('/api/health', (req, res) => {
-  res.json({
-    success: true,
-    message: 'EduAI Platform API is running!',
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV
+// 404 Handler
+app.use('*', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found'
   });
-});
-
-// Serve frontend for all non-API routes
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/index.html'));
 });
 
 // Global Error Handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
+
   res.status(err.statusCode || 500).json({
     success: false,
     message: err.message || 'Internal Server Error'
   });
 });
 
-const PORT = process.env.PORT || 5001;
-const server = app.listen(PORT, () => {
-  console.log(`\n🚀 EduAI Platform Server running on http://localhost:${PORT}`);
-  console.log(`📚 Environment: ${process.env.NODE_ENV}`);
-  console.log(`🌐 Frontend served at: http://localhost:${PORT}\n`);
+// IMPORTANT FOR RAILWAY
+const PORT = process.env.PORT || 5000;
+
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
 });
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
-  console.error('Unhandled Rejection:', err.message);
+  console.error('Unhandled Rejection:', err);
   server.close(() => process.exit(1));
 });
 
