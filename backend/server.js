@@ -1,4 +1,4 @@
-const app = express();
+const app = express(express);
 
 // DEBUG
 app.use((req, res, next) => {
