@@ -1,12 +1,15 @@
-const app = express(express);
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
-// DEBUG
-app.use((req, res, next) => {
-  console.log('REQUEST:', req.method, req.url);
-  next();
-});
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const rateLimit = require('express-rate-limit');
 
-connectDB();
+require('dotenv').config();
+
+const connectDB = require('./config/db');
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -27,7 +30,10 @@ const contactRoutes = require('./routes/contact');
 const enrollRoutes = require('./routes/enroll');
 
 const app = express();
-
+app.use((req, res, next) => {
+  console.log('REQUEST:', req.method, req.url);
+  next();
+});
 // Connect to MongoDB
 connectDB();
 
