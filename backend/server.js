@@ -68,6 +68,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/contact', contactRoutes);
+// app.use('/api/contact', contactRoutes);
 app.use('/api/enroll', enrollRoutes);
 
 // 404 Handler
