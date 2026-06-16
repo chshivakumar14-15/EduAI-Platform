@@ -65,11 +65,11 @@ app.get('/api/health', (req, res) => {
 });
 
 // API Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/courses', courseRoutes);
-app.use('/api/contact', contactRoutes);
+//app.use('/api/auth', authRoutes);
+//app.use('/api/courses', courseRoutes);
+//app.use('/api/contact', contactRoutes);
 // app.use('/api/contact', contactRoutes);
-app.use('/api/enroll', enrollRoutes);
+//app.use('/api/enroll', enrollRoutes);
 
 // 404 Handler
 app.use('*', (req, res) => {
