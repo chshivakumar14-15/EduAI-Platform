@@ -90,7 +90,7 @@ app.use((err, req, res, next) => {
 
 // IMPORTANT FOR RAILWAY
 const PORT = process.env.PORT || 5000;
-
+console.log("RAILWAY PORT =", process.env.PORT);
 const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
