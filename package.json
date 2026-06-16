@@ -1,0 +1,12 @@
+{
+  "name": "eduai-platform",
+  "version": "1.0.0",
+  "description": "EduAI Platform - Free AI-powered education website for India",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install --prefix backend",
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend",
+    "seed": "node backend/scripts/seed.js"
+  }
+}

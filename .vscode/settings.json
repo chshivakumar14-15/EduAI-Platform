@@ -1,0 +1,13 @@
+{
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+  "files.autoSave": "onWindowChange",
+  "liveServer.settings.port": 3000,
+  "liveServer.settings.root": "/frontend",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[html]":       { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[css]":        { "editor.defaultFormatter": "esbenp.prettier-vscode" }
+}

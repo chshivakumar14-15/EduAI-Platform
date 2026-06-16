@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EduAI Platform - Free AI-powered education platform offering courses in AI, Web Development, Data Science, and more. Learn from industry experts for free." />
+  <meta name="keywords" content="online learning, AI courses, free education, web development, data science, India" />
+  <meta property="og:title" content="EduAI Platform - Learn. Grow. Succeed." />
+  <meta property="og:description" content="Free AI-powered courses for everyone. Join 15,000+ learners across India." />
+  <title>EduAI Platform — Learn. Grow. Succeed.</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="logo-icon">E</div>
+      EduAI
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-nav-login" id="loginBtn" onclick="openModal('login')">Sign In</button>
+      <div id="userBtn" class="hidden" style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:0.85rem;color:#334155;">👋 <span id="userName"></span></span>
+        <button class="btn-nav-login" onclick="logout()">Logout</button>
+      </div>
+      <button class="btn-nav-cta" onclick="scrollTo('courses')">Browse Courses</button>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">AI-Powered Learning Platform for India 🇮🇳</div>
+      <h1>Education That <span>Transforms</span> Lives</h1>
+      <p>Access world-class courses in AI, Web Development, Data Science, and more — completely free. Empowering students and professionals across India with skills that matter.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="scrollTo('courses')">
+          Explore Free Courses →
+        </button>
+        <button class="btn-hero-secondary" onclick="openModal('register')">
+          Join for Free
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" data-count="15847" data-suffix="">0</div>
+          <div class="lbl">Learners</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="6" data-suffix="+">0</div>
+          <div class="lbl">Free Courses</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="98" data-suffix="%">0</div>
+          <div class="lbl">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="floating-badge badge-1">
+          <div class="dot"></div>
+          <span>3,240 learners enrolled today</span>
+        </div>
+        <div class="hero-main-card">
+          <div class="course-preview">
+            <div class="course-preview-header">
+              <div class="course-icon ai">🤖</div>
+              <div>
+                <div class="course-preview-title">Intro to AI & ML</div>
+                <div class="course-preview-meta">Module 3 of 12 · 6 weeks</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#64748B;margin-bottom:4px;">Course Progress</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+            </div>
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:0.5rem 0" />
+            <div class="course-preview-header">
+              <div class="course-icon web">🌐</div>
+              <div>
+                <div class="course-preview-title">Full Stack Web Dev</div>
+                <div class="course-preview-meta">Module 7 of 24 · 12 weeks</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#64748B;margin-bottom:4px;">Course Progress</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div>
+            </div>
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:0.5rem 0" />
+            <div class="course-preview-header">
+              <div class="course-icon data">📊</div>
+              <div>
+                <div class="course-preview-title">Data Science Python</div>
+                <div class="course-preview-meta">Module 1 of 16 · 8 weeks</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#64748B;margin-bottom:4px;">Course Progress</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:5%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge badge-2">
+          <span>🏆</span>
+          <span>98% completion rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num stat-accent" id="statStudents" data-count="8920">8,920</span>
+      <div class="stat-label">Active Students</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="statCourses" data-count="6">6</span>
+      <div class="stat-label">Expert Courses</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="statEnrollments" data-count="15847">15,847</span>
+      <div class="stat-label">Total Enrollments</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num stat-accent" id="statSatisfaction" data-count="98">98</span>
+      <div class="stat-label">% Satisfaction Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="about-inner section-inner">
+    <div class="about-img-wrap">
+      <div class="about-img-main">
+        <div class="about-img-inner">
+          <div class="about-visual-content">
+            <div class="big-icon">🎓</div>
+            <h3>Democratizing Education</h3>
+            <p>Quality learning accessible to every Indian student, regardless of background or location.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-chip">
+        <div class="chip-icon">🏅</div>
+        <div>
+          <strong>Industry Recognized</strong>
+          <p>Certificates trusted by top companies</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-tag">About EduAI</div>
+      <h2 class="section-title">Built to Empower Every Learner in India</h2>
+      <p class="section-sub">EduAI Platform is a free, AI-assisted online learning platform dedicated to bridging the skills gap in India. We believe quality education should know no boundaries — geographic, financial, or social.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="feat-icon">🤖</div>
+          <div class="feat-text">
+            <h4>AI-Powered Learning Paths</h4>
+            <p>Personalized course recommendations and adaptive content based on your learning pace and goals.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">🆓</div>
+          <div class="feat-text">
+            <h4>100% Free Access</h4>
+            <p>All courses, materials, and certificates are completely free. No hidden charges, no paywalls — ever.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">🧑‍🏫</div>
+          <div class="feat-text">
+            <h4>Expert-Led Instruction</h4>
+            <p>Learn from experienced industry professionals and academic experts with real-world project experience.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">🏆</div>
+          <div class="feat-text">
+            <h4>Verified Certificates</h4>
+            <p>Earn industry-recognized certificates upon completion to boost your resume and career prospects.</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn-hero-primary" onclick="scrollTo('courses')" style="width:fit-content;">
+        Start Learning Free →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section class="courses" id="courses">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Our Courses</div>
+      <h2 class="section-title">Learn In-Demand Skills, For Free</h2>
+      <p class="section-sub">Carefully curated courses designed by industry professionals to give you job-ready skills in the most sought-after domains.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="All">All Courses</button>
+      <button class="filter-btn" data-filter="AI & ML">AI & ML</button>
+      <button class="filter-btn" data-filter="Web Development">Web Dev</button>
+      <button class="filter-btn" data-filter="Data Science">Data Science</button>
+      <button class="filter-btn" data-filter="Cybersecurity">Cybersecurity</button>
+      <button class="filter-btn" data-filter="Cloud Computing">Cloud</button>
+      <button class="filter-btn" data-filter="Design">Design</button>
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="courseSearch" placeholder="Search courses..." />
+      </div>
+    </div>
+
+    <div class="courses-grid" id="coursesGrid">
+      <div class="loading" style="grid-column:1/-1"><div class="spinner"></div> Loading courses...</div>
+    </div>
+
+    <div class="courses-footer">
+      <p style="color:#64748B;font-size:0.85rem;margin-bottom:1rem;">New courses added every month. All courses are completely free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title" style="color:white;">Your Learning Journey in 4 Steps</h2>
+      <p class="section-sub" style="color:#94A3B8;margin:0 auto;">From signing up to earning your certificate — it's simple, fast, and completely free.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Create Free Account</div>
+        <p class="step-desc">Sign up in under 60 seconds. No credit card required. Instant access to the entire course library.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🎯</div>
+        <div class="step-title">Choose Your Course</div>
+        <p class="step-desc">Browse our curated catalog. Our AI recommends the best courses based on your goals and current skills.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">📚</div>
+        <div class="step-title">Learn at Your Pace</div>
+        <p class="step-desc">Watch video lessons, complete projects, take quizzes, and engage in our community forums — anytime, anywhere.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">🏆</div>
+        <div class="step-title">Earn Your Certificate</div>
+        <p class="step-desc">Complete the course and receive an industry-recognized digital certificate. Share on LinkedIn and level up your career.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-tag">Student Reviews</div>
+      <h2 class="section-title">What Our Learners Say</h2>
+      <p class="section-sub">Real stories from students who transformed their careers through EduAI Platform.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"EduAI helped me land my first job as a data analyst. The Python Data Science course was incredibly detailed and practical. I went from knowing nothing to building dashboards for a startup in 3 months!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">A</div>
+          <div>
+            <div class="author-name">Arjun Mehta</div>
+            <div class="author-role">Data Analyst, Bangalore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"As a commerce graduate, I never thought I'd be able to learn web development. The Full Stack course broke everything down so clearly. I built my portfolio site and got 2 freelance clients already!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">P</div>
+          <div>
+            <div class="author-name">Priya Nair</div>
+            <div class="author-role">Freelance Developer, Chennai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The AI & ML course is absolutely world-class. The hands-on projects made complex concepts click. I used the skills to automate processes at my company and got promoted within 6 months!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">R</div>
+          <div>
+            <div class="author-name">Rohit Kumar</div>
+            <div class="author-role">ML Engineer, Hyderabad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I'm a government school teacher in a rural area. EduAI's free courses helped me upskill and teach my students coding basics. The offline-friendly content was a game changer for us."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">S</div>
+          <div>
+            <div class="author-name">Sunita Devi</div>
+            <div class="author-role">Teacher, Bihar</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Switched careers from retail to cybersecurity at 34. EduAI's structured curriculum and supportive community made the transition possible. Now I'm working at a security firm in Mumbai!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#fa709a,#fee140)">M</div>
+          <div>
+            <div class="author-name">Mohammed Iqbal</div>
+            <div class="author-role">Security Analyst, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The UI/UX Design course is stunning — I learned Figma, user research, and prototyping. Got hired by a product company as a junior designer. The certificate actually impressed my interviewer!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">K</div>
+          <div>
+            <div class="author-name">Kavya Reddy</div>
+            <div class="author-role">UI/UX Designer, Hyderabad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Have Questions? We're Here to Help</h2>
+      <p class="section-sub" style="margin-bottom:2.5rem;">Whether you need course guidance, technical support, or want to partner with us — our team responds within 24 hours.</p>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email Us</h4>
+          <p>support@eduai.in</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Call Us</h4>
+          <p>+91 40 1234 5678 (Mon–Sat, 9AM–6PM)</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Location</h4>
+          <p>Hitech City, Hyderabad, Telangana 500081</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <h4>Community Forum</h4>
+          <p>Join 8,000+ learners in our Discord community</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="contact-form">
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;">Send a Message</h3>
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nameInput">Your Name</label>
+              <input type="text" id="nameInput" name="name" placeholder="Rahul Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="emailInput">Email Address</label>
+              <input type="email" id="emailInput" name="email" placeholder="rahul@example.com" required />
+            </div>
+            <div class="form-group full">
+              <label for="subjectInput">Subject</label>
+              <select id="subjectInput" name="subject" required>
+                <option value="">Select a topic</option>
+                <option value="Course Inquiry">Course Inquiry</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="Certificate Issue">Certificate Issue</option>
+                <option value="Partnership">Partnership Opportunity</option>
+                <option value="Feedback">Feedback & Suggestions</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="messageInput">Message</label>
+              <textarea id="messageInput" name="message" placeholder="Tell us how we can help you..." rows="5" required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">Send Message ✉️</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon">E</div>
+          EduAI Platform
+        </div>
+        <p>Democratizing quality education across India. Free, expert-led courses in technology, design, and more — accessible to every learner, everywhere.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Courses</h5>
+        <ul>
+          <li><a href="#courses">AI & Machine Learning</a></li>
+          <li><a href="#courses">Web Development</a></li>
+          <li><a href="#courses">Data Science</a></li>
+          <li><a href="#courses">Cybersecurity</a></li>
+          <li><a href="#courses">Cloud Computing</a></li>
+          <li><a href="#courses">UI/UX Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#testimonials">Success Stories</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="navYear">2025</span> EduAI Platform. Made with ❤️ in Hyderabad, India. All courses are free forever.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="Twitter">𝕏</a>
+        <a href="#" class="social-btn" title="LinkedIn">in</a>
+        <a href="#" class="social-btn" title="YouTube">▶</a>
+        <a href="#" class="social-btn" title="Discord">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Welcome to EduAI</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Sign In</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Register</button>
+    </div>
+    <!-- Login Panel -->
+    <div id="panel-login" class="modal-panel">
+      <div class="demo-note">
+        🔑 <strong>Demo account:</strong> demo@eduai.com / demo123
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn-submit">Sign In →</button>
+      </form>
+      <p style="text-align:center;font-size:0.82rem;color:#64748B;margin-top:1rem;">
+        New to EduAI? <a href="#" onclick="switchTab('register')" style="color:var(--primary);font-weight:600;">Create free account</a>
+      </p>
+    </div>
+    <!-- Register Panel -->
+    <div id="panel-register" class="modal-panel hidden">
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="regName" placeholder="Rahul Sharma" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password <span style="font-weight:400;color:#94A3B8;">(min. 6 chars)</span></label>
+          <input type="password" name="regPassword" placeholder="Choose a strong password" required minlength="6" />
+        </div>
+        <button type="submit" class="btn-submit">Create Account →</button>
+      </form>
+      <p style="text-align:center;font-size:0.82rem;color:#64748B;margin-top:1rem;">
+        Already have an account? <a href="#" onclick="switchTab('login')" style="color:var(--primary);font-weight:600;">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
